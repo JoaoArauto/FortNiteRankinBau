@@ -966,7 +966,7 @@
         <div class="w-title">
           <span>METAS DE TESOUROS</span>
         </div>
-        <button id="thBtn" class="th-toggle" onclick="toggleTreasureHour()" title="Horários da Hora do Tesouro: 16h às 18h e 23h à 1h (Automático / Ligado / Desligado)">
+        <button id="thBtn" class="th-toggle" onclick="toggleTreasureHour()" title="Última Hora do Tesouro: sábado das 13h20 às 15h20 (Automático / Ligado / Desligado)">
           HORA DO TESOURO: <span id="thStatusTxt">AUTO</span>
         </button>
       </div>
@@ -1153,24 +1153,14 @@
     let currentSort = 'totalChests';
     const openDetailsIds = new Set();
 
-    // Sábados das 16:00 às 18:00 e Sábados das 23:00 às 01:00 (madrugada de Domingo)
-    function getTreasureHourScheduleStatus() {
-      const now = new Date();
+    // Última Hora do Tesouro: sábado das 13:20 às 15:20 (evento final do Capítulo 7 às 16:00)
+    function getTreasureHourScheduleStatus(now = new Date()) {
       const day = now.getDay();
-      const h = now.getHours();
+      const minsOfDay = now.getHours() * 60 + now.getMinutes();
 
-      const inWindow1 = (day === 6 && h >= 16 && h < 18);
-      const inWindow2 = (day === 6 && h >= 23) || (day === 0 && h < 1);
-
-      if (inWindow1) {
+      if (day === 6 && minsOfDay >= (13 * 60 + 20) && minsOfDay < (15 * 60 + 20)) {
         const end = new Date(now);
-        end.setHours(18, 0, 0, 0);
-        return { active: true, remainingMs: end - now };
-      }
-      if (inWindow2) {
-        const end = new Date(now);
-        if (day === 6) end.setDate(end.getDate() + 1);
-        end.setHours(1, 0, 0, 0);
+        end.setHours(15, 20, 0, 0);
         return { active: true, remainingMs: end - now };
       }
 
@@ -1180,12 +1170,8 @@
         d1.setDate(now.getDate() + addDays);
         if (d1.getDay() === 6) {
           const w1 = new Date(d1);
-          w1.setHours(16, 0, 0, 0);
+          w1.setHours(13, 20, 0, 0);
           if (w1 > now) candidates.push(w1);
-
-          const w2 = new Date(d1);
-          w2.setHours(23, 0, 0, 0);
-          if (w2 > now) candidates.push(w2);
         }
       }
       candidates.sort((a, b) => a - b);
@@ -1208,18 +1194,18 @@
     const PRIZE_DEFS = [
       {
         key: 'goldOutfit',
-        name: 'Hatsune Miku Dourada',
+        name: 'Skins de Ouro Maciço',
         baseDenom: 1562500,
-        specialDenom: 208333,
-        thBoost: 7.5,
+        specialDenom: 78125,
+        thBoost: 20,
         canRepeat: false
       },
       {
         key: 'pirateShop',
-        name: 'Bilhete da Loja Pirata',
+        name: 'Acesso à Loja Pirata',
         baseDenom: 137500,
-        specialDenom: 91667,
-        thBoost: 1.5,
+        specialDenom: 13750,
+        thBoost: 10,
         canRepeat: false,
         isMainGoal: true
       },
