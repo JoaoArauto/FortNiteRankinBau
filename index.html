@@ -6,28 +6,29 @@
   <title>Ranking de Baús & Loja Pirata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --hud-bg: #15171c;
-      --hud-row: #1b1e24;
-      --hud-row-hover: #232730;
-      --hud-border: rgba(240, 242, 245, 0.08);
-      --hud-accent: #e4e6eb;
-      --hud-highlight: #d4a843;
-      --hud-green: #4fa968;
-      --hud-danger: #d96b6b;
-      --text: #eef0f3;
-      --muted: #8b919c;
+      --bg-page: #0f131a;
+      --hud-bg: #171d28;
+      --hud-row: #1e2635;
+      --hud-row-hover: #263144;
+      --hud-border: rgba(255, 255, 255, 0.08);
+      --hud-accent: #38bdf8;
+      --hud-highlight: #f5b82e;
+      --hud-green: #22c55e;
+      --hud-danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      background: #0e0f12;
+      background: var(--bg-page);
       color: var(--text);
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
       font-size: 14px;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
@@ -41,10 +42,10 @@
     body.obs-mode .hide-obs { display: none !important; }
     body.obs-mode .app-shell { padding: 8px; max-width: none; }
     body.obs-mode .panel,
-    body.obs-mode .kpi-strip { background: rgba(21, 23, 28, 0.94); }
+    body.obs-mode .hero-card { background: rgba(23, 29, 40, 0.94); }
 
-    body.single-widget .kpi-strip { display: none; }
-    body.single-widget .workspace-grid { grid-template-columns: 1fr; max-width: 540px; }
+    body.single-widget .hero-band { display: none; }
+    body.single-widget .workspace-grid { grid-template-columns: 1fr; max-width: 660px; }
 
     body.compact-mode .app-shell { padding: 4px; max-width: none; margin: 0; }
     body.compact-mode .workspace-grid { display: block; width: fit-content; max-width: none; margin: 0; }
@@ -54,57 +55,70 @@
       width: max-content;
       max-width: none;
       padding: 6px 8px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
     body.compact-mode .w-header,
     body.compact-mode .w-bar,
+    body.compact-mode .lb-cols,
+    body.compact-mode .col-extra,
     body.compact-mode .footer-bar,
     body.compact-mode .badge-live,
     body.compact-mode .drawer { display: none; }
-    body.compact-mode .list { gap: 4px; }
+    body.compact-mode .list { gap: 4px; margin-top: 0; }
     body.compact-mode .row {
-      padding: 4px 8px;
-      gap: 8px;
-      grid-template-columns: 22px 1fr auto;
+      padding: 5px 10px;
+      gap: 12px;
+      grid-template-columns: 24px 1fr auto;
       cursor: default;
     }
-    body.compact-mode .pos { width: 22px; height: 22px; font-size: 11px; }
+    body.compact-mode .pos { width: 24px; height: 24px; font-size: 11px; }
     body.compact-mode .p-info { min-width: max-content; gap: 0; }
     body.compact-mode .p-name { font-size: 13px; line-height: 1.2; overflow: visible; text-overflow: clip; }
-    body.compact-mode .p-sub { font-size: 11px; line-height: 1.2; overflow: visible; }
+    body.compact-mode .p-sub { display: flex; font-size: 11px; line-height: 1.2; overflow: visible; }
     body.compact-mode .p-score .main-val { font-size: 16px; }
     body.compact-mode .p-score .sub-lbl { font-size: 10px; }
 
-    /* Shell principal */
-    .app-shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    /* Navbar estilo Tracker */
+    .navbar {
+      background: #131822;
+      border-bottom: 1px solid var(--hud-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    /* Barra superior */
-    .topbar {
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--hud-border);
     }
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: rgba(245, 184, 46, 0.14);
+      border: 1px solid rgba(245, 184, 46, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--hud-highlight);
     }
 
     .brand-title {
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 700;
       color: var(--text);
     }
 
@@ -115,46 +129,150 @@
       flex-wrap: wrap;
     }
 
-    /* Faixa de KPIs */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      background: var(--hud-bg);
-      border: 1px solid var(--hud-border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .kpi-cell {
-      padding: 12px 16px;
+    /* Shell */
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      border-right: 1px solid var(--hud-border);
+      gap: 18px;
     }
 
-    .kpi-cell:last-child { border-right: none; }
+    /* Hero summary + evento */
+    .hero-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 16px;
+    }
 
-    .kpi-lbl {
+    .hero-card {
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      height: 100%;
+    }
+
+    .stat-box {
+      background: var(--hud-row);
+      border: 1px solid var(--hud-border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-lbl {
       font-size: 12px;
       font-weight: 500;
       color: var(--muted);
     }
 
-    .kpi-val {
+    .stat-val {
       font-family: var(--mono);
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 22px;
+      font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
-    .kpi-cell.accent .kpi-val { color: var(--hud-highlight); }
+    .stat-box.gold .stat-val { color: var(--hud-highlight); }
 
-    /* Grade de 2 colunas */
+    .event-card {
+      border-top: 2px solid var(--hud-highlight);
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .event-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .event-metrics {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .odds-big {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--hud-highlight);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .em-item {
+      background: var(--hud-row);
+      border: 1px solid var(--hud-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .em-item .val {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .em-item.highlight .val { color: var(--hud-highlight); }
+
+    .em-item .lbl {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #0f131a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--hud-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--hud-highlight);
+      border-radius: 999px;
+      transition: width 300ms ease;
+    }
+
+    /* Grade principal */
     .workspace-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
@@ -163,9 +281,8 @@
       width: 100%;
       background: var(--hud-bg);
       border: 1px solid var(--hud-border);
-      border-radius: 6px;
+      border-radius: 10px;
       padding: 16px;
-      box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
     }
 
     .w-header {
@@ -179,47 +296,38 @@
     }
 
     .w-title {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
       color: var(--text);
-    }
-
-    .w-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 12px 0;
     }
 
     .tabs {
       display: inline-flex;
-      background: #101216;
+      background: #10141c;
       border: 1px solid var(--hud-border);
-      border-radius: 6px;
-      padding: 2px;
-      gap: 2px;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
     }
 
     .tab {
       background: transparent;
       border: none;
-      border-radius: 4px;
+      border-radius: 6px;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
       cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .tab:hover { color: var(--text); }
+    .tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
 
     .tab.active {
-      background: var(--hud-highlight);
-      color: #111214;
-      font-weight: 600;
+      background: var(--hud-accent);
+      color: #0b1018;
     }
 
     .icon-btn {
@@ -229,82 +337,111 @@
       gap: 6px;
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
-      border-radius: 6px;
+      border-radius: 7px;
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 6px 12px;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .icon-btn:hover {
       background: var(--hud-row-hover);
-      border-color: rgba(240, 242, 245, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
     }
-
-    .icon-btn:active { transform: scale(0.98); }
 
     .icon-btn.primary {
       background: var(--hud-highlight);
-      color: #111214;
+      color: #0f131a;
       border-color: var(--hud-highlight);
-      font-weight: 600;
     }
 
     .icon-btn.primary:hover {
-      background: #dfba5b;
-      border-color: #dfba5b;
+      background: #fbbf24;
+      border-color: #fbbf24;
     }
 
-    /* Lista de Jogadores */
+    /* Tabela Leaderboard estilo Tracker.gg / OP.GG */
+    .lb-cols {
+      display: grid;
+      grid-template-columns: 34px minmax(120px, 1.4fr) 50px 54px 50px 48px 42px 82px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 12px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .lb-cols span:nth-child(n+3) { text-align: right; }
+
     .list {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-top: 12px;
     }
 
     .row {
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
-      border-left: 3px solid rgba(240, 242, 245, 0.16);
-      border-radius: 6px;
+      border-left: 3px solid transparent;
+      border-radius: 8px;
       padding: 10px 12px;
       display: grid;
-      grid-template-columns: 28px 1fr auto;
+      grid-template-columns: 34px minmax(120px, 1.4fr) 50px 54px 50px 48px 42px 82px;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .row:hover { background: var(--hud-row-hover); }
-    .row.rank-1 { border-left-color: var(--hud-highlight); }
-    .row.rank-2 { border-left-color: #a6acb8; }
-    .row.rank-3 { border-left-color: #a8754b; }
+    .row:hover {
+      background: var(--hud-row-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .row.rank-1 {
+      border-left-color: var(--hud-highlight);
+      background: linear-gradient(90deg, rgba(245, 184, 46, 0.08) 0%, var(--hud-row) 55%);
+    }
+
+    .row.rank-2 { border-left-color: #cbd5e1; }
+    .row.rank-3 { border-left-color: #d97745; }
 
     .pos {
       width: 28px;
       height: 28px;
-      border-radius: 4px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
-      background: #101216;
+      font-weight: 700;
+      background: #121722;
       color: var(--muted);
       border: 1px solid var(--hud-border);
     }
 
     .rank-1 .pos {
       background: var(--hud-highlight);
-      color: #111214;
+      color: #0f131a;
       border-color: var(--hud-highlight);
+    }
+
+    .rank-2 .pos {
+      background: rgba(203, 213, 225, 0.16);
+      color: #e2e8f0;
+      border-color: rgba(203, 213, 225, 0.35);
+    }
+
+    .rank-3 .pos {
+      background: rgba(217, 119, 69, 0.16);
+      color: #fdba74;
+      border-color: rgba(217, 119, 69, 0.35);
     }
 
     .p-info {
@@ -317,12 +454,13 @@
     .p-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .p-name {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -330,29 +468,41 @@
     }
 
     .badge-live {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(79, 169, 104, 0.14);
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
       color: var(--hud-green);
-      border: 1px solid rgba(79, 169, 104, 0.32);
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
     .p-sub {
-      font-size: 12px;
-      font-weight: 400;
+      display: none;
+      font-size: 11.5px;
       color: var(--muted);
-      display: flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-variant-numeric: tabular-nums;
     }
 
     .p-sub b { color: var(--text); font-weight: 600; }
+
+    .col-extra {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-extra.active-col {
+      color: var(--text);
+      font-weight: 700;
+    }
 
     .p-score {
       text-align: right;
@@ -363,8 +513,8 @@
 
     .p-score .main-val {
       font-family: var(--mono);
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 700;
       color: var(--text);
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
@@ -373,18 +523,18 @@
     .rank-1 .p-score .main-val { color: var(--hud-highlight); }
 
     .p-score .sub-lbl {
-      font-size: 11px;
-      font-weight: 500;
+      font-size: 10px;
+      font-weight: 600;
       color: var(--muted);
     }
 
-    /* Gaveta de últimas partidas */
+    /* Gaveta de partidas */
     .drawer {
       display: none;
-      background: #101216;
+      background: #121722;
       border: 1px solid var(--hud-border);
       border-top: none;
-      border-radius: 0 0 6px 6px;
+      border-radius: 0 0 8px 8px;
       margin: -4px 4px 4px;
       padding: 10px 12px;
       font-size: 12px;
@@ -399,16 +549,15 @@
       margin-bottom: 8px;
       color: var(--muted);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .mini-table { width: 100%; border-collapse: collapse; }
 
     .mini-table td {
       padding: 6px 4px;
-      border-bottom: 1px solid rgba(240, 242, 245, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       color: var(--muted);
-      font-weight: 400;
       font-variant-numeric: tabular-nums;
     }
 
@@ -418,12 +567,12 @@
       text-align: right;
       color: var(--text);
       font-family: var(--mono);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .empty {
       text-align: center;
-      padding: 24px 12px;
+      padding: 28px 12px;
       color: var(--muted);
       font-size: 13px;
       font-weight: 500;
@@ -431,18 +580,17 @@
 
     .footer-bar {
       margin-top: 12px;
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid var(--hud-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      font-weight: 400;
       color: var(--muted);
     }
 
-    /* Checklist, Hora do Tesouro e Skins Douradas */
-    .checklist-panel {
+    /* Direita: Skins Douradas estilo Fortnite.GG + Lista de Prêmios */
+    .right-stack {
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -452,8 +600,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
@@ -461,106 +609,125 @@
       border: 1px solid var(--hud-border);
       background: var(--hud-row);
       color: var(--muted);
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .th-toggle.active {
-      background: rgba(212, 168, 67, 0.14);
+      background: rgba(245, 184, 46, 0.15);
       color: var(--hud-highlight);
-      border-color: rgba(212, 168, 67, 0.45);
-    }
-
-    .pirate-goal-card {
-      background: var(--hud-row);
-      border: 1px solid var(--hud-border);
-      border-left: 3px solid var(--hud-highlight);
-      border-radius: 6px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pg-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pg-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .pg-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      background: #101216;
-      border: 1px solid var(--hud-border);
-      border-radius: 4px;
-      padding: 8px 12px;
-    }
-
-    .pg-m { display: flex; flex-direction: column; gap: 2px; }
-
-    .pg-m .val {
-      font-family: var(--mono);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pg-m.highlight .val { color: var(--hud-highlight); }
-
-    .pg-m .lbl {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--hud-border);
-    }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
+      border-color: rgba(245, 184, 46, 0.45);
     }
 
     .section-summary {
+      font-family: var(--mono);
       font-size: 12px;
       font-weight: 600;
       color: var(--hud-highlight);
-      font-variant-numeric: tabular-nums;
     }
 
-    .checklist {
+    /* Grade visual de skins Fortnite.GG */
+    .skins-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .skin-card {
+      background: var(--hud-row);
+      border: 1px solid var(--hud-border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .skin-card:hover {
+      border-color: rgba(245, 184, 46, 0.55);
+      background: var(--hud-row-hover);
+    }
+
+    .skin-card.done {
+      border-color: rgba(34, 197, 94, 0.65);
+    }
+
+    .skin-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at 50% 35%, rgba(245, 184, 46, 0.28), #121722 78%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .skin-card.done .skin-thumb {
+      background: radial-gradient(circle at 50% 35%, rgba(34, 197, 94, 0.24), #121722 78%);
+    }
+
+    .skin-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .skin-state {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(15, 19, 26, 0.85);
+      color: var(--hud-highlight);
+      border: 1px solid rgba(245, 184, 46, 0.35);
+    }
+
+    .skin-card.done .skin-state {
+      background: var(--hud-green);
+      color: #0b1018;
+      border-color: var(--hud-green);
+    }
+
+    .skin-caption {
+      padding: 5px 4px;
+      background: #121722;
+      border-top: 1px solid var(--hud-border);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+      text-align: center;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Lista de Prêmios da Temporada */
+    .checklist {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .chk-row {
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
-      border-left: 3px solid rgba(240, 242, 245, 0.16);
-      border-radius: 6px;
+      border-left: 3px solid transparent;
+      border-radius: 8px;
       padding: 8px 10px;
       display: grid;
       grid-template-columns: 18px 1fr auto;
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.15s ease;
     }
 
     .chk-row:hover { background: var(--hud-row-hover); }
@@ -574,28 +741,28 @@
       width: 18px;
       height: 18px;
       border-radius: 4px;
-      background: #101216;
-      border: 1px solid var(--muted);
+      background: #121722;
+      border: 1.5px solid var(--muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: transparent;
     }
 
     .chk-row.done .chk-box {
       background: var(--hud-green);
       border-color: var(--hud-green);
-      color: #111214;
+      color: #0b1018;
     }
 
     .chk-name {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 13px;
       color: var(--text);
     }
@@ -606,13 +773,13 @@
     }
 
     .pill {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--hud-border);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--hud-accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
     .chk-odds {
@@ -626,32 +793,30 @@
     .chk-odds .o-main {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
     }
 
     .chk-odds .o-sub {
-      font-size: 11px;
-      font-weight: 400;
+      font-size: 10.5px;
       color: var(--muted);
     }
 
-    /* Modais e controles de tema / rádio / OBS */
+    /* Modais & Dock */
     .theme-group { display: flex; flex-direction: column; gap: 8px; }
-    .theme-label { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .theme-label { font-size: 13px; font-weight: 600; color: var(--muted); }
     .theme-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .color-chip {
       width: 28px;
       height: 28px;
-      border-radius: 4px;
-      border: 2px solid rgba(240, 242, 245, 0.22);
+      border-radius: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
       cursor: pointer;
-      transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
       padding: 0;
     }
 
-    .color-chip:hover, .color-chip.active { border-color: var(--text); }
+    .color-chip:hover, .color-chip.active { border-color: #fff; }
 
     .color-input-wrap {
       display: inline-flex;
@@ -660,9 +825,9 @@
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
       padding: 4px 8px;
-      border-radius: 4px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -686,18 +851,17 @@
       background: var(--hud-row);
       color: var(--text);
       border: 1px solid var(--hud-border);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 8px 12px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
       text-align: center;
     }
 
     .theme-btn:hover, .theme-btn.active {
-      background: rgba(212, 168, 67, 0.14);
+      background: rgba(245, 184, 46, 0.14);
       border-color: var(--hud-highlight);
       color: var(--hud-highlight);
     }
@@ -706,13 +870,12 @@
       background: transparent;
       color: var(--muted);
       border: 1px dashed var(--hud-border);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 8px 12px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .theme-reset-btn:hover { color: var(--hud-danger); border-color: var(--hud-danger); }
@@ -724,12 +887,12 @@
       z-index: 9998;
       background: var(--hud-bg);
       border: 1px solid var(--hud-highlight);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 8px 12px;
       display: none;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
     }
 
     .radio-mini-dock.active { display: inline-flex; }
@@ -746,11 +909,10 @@
       color: var(--text);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .radio-dock-btn:hover { background: var(--hud-row-hover); }
@@ -759,9 +921,9 @@
     .radio-player-box {
       width: 100%;
       height: 200px;
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
-      background: #0b0c0e;
+      background: #0b0e14;
       border: 1px solid var(--hud-border);
       position: relative;
     }
@@ -771,7 +933,7 @@
     .obs-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(8, 11, 16, 0.78);
       z-index: 10000;
       display: none;
       align-items: center;
@@ -782,17 +944,17 @@
     .obs-modal-backdrop.active { display: flex; }
 
     .obs-modal-card {
-      background: #15171c;
+      background: var(--hud-bg);
       border: 1px solid var(--hud-border);
       border-top: 2px solid var(--hud-highlight);
-      border-radius: 6px;
-      max-width: 480px;
+      border-radius: 10px;
+      max-width: 490px;
       width: 100%;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
     }
 
     .obs-modal-head {
@@ -800,7 +962,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       border-bottom: 1px solid var(--hud-border);
       padding-bottom: 10px;
@@ -811,7 +973,7 @@
     .obs-link-row {
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 10px 12px;
       display: flex;
       justify-content: space-between;
@@ -820,16 +982,16 @@
     }
 
     .ol-info { display: flex; flex-direction: column; gap: 2px; }
-    .ol-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .ol-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
     .ol-desc { font-size: 12px; color: var(--muted); }
 
     .ol-copy-bar {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #101216;
-      border: 1px solid rgba(212, 168, 67, 0.45);
-      border-radius: 4px;
+      background: #10141c;
+      border: 1px solid rgba(245, 184, 46, 0.45);
+      border-radius: 6px;
       color: var(--hud-highlight);
       font-family: var(--mono);
       font-size: 12px;
@@ -837,11 +999,10 @@
       padding: 6px 10px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .ol-copy-bar:hover {
-      background: rgba(212, 168, 67, 0.16);
+      background: rgba(245, 184, 46, 0.16);
       border-color: var(--hud-highlight);
       color: var(--text);
     }
@@ -849,22 +1010,33 @@
     .ol-copy-bar.copied {
       background: var(--hud-green) !important;
       border-color: var(--hud-green) !important;
-      color: #111214 !important;
+      color: #0b1018 !important;
     }
 
-    @media (max-width: 860px) {
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpi-cell:nth-child(2) { border-right: none; }
-      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--hud-border); }
+    @media (max-width: 1080px) {
+      .hero-band { grid-template-columns: 1fr; }
       .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .stats-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .event-metrics { grid-template-columns: 1fr 1fr; }
+      .odds-big { grid-column: 1 / -1; }
+      .lb-cols, .col-extra { display: none; }
+      .row { grid-template-columns: 28px 1fr auto; }
+      .p-sub { display: flex; }
+      .skins-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar hide-obs">
+  <nav class="navbar hide-obs">
+    <div class="navbar-inner">
       <div class="brand">
-        <h1 class="brand-title">Ranking de Baús</h1>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 10a9 9 0 0 1 18 0"/><path d="M10 12h4v3h-4z"/></svg>
+        </div>
+        <h1 class="brand-title">ChestRanking</h1>
       </div>
       <div class="toolbar">
         <a id="downloadBatBtn" href="connectr.bat" download="connectr.bat" onclick="downloadConnectr(event)" class="icon-btn primary" title="Baixar connectr.bat (abre o ChestCounter.exe e sincroniza)">
@@ -875,24 +1047,49 @@
         <button class="icon-btn" onclick="toggleThemeModal()" title="Personalizar cores" aria-label="Personalizar cores">Tema</button>
         <button class="icon-btn" onclick="toggleObsModal()" title="Links para OBS Studio" aria-label="Links para OBS Studio">OBS</button>
       </div>
-    </header>
+    </div>
+  </nav>
 
-    <section class="kpi-strip" aria-label="Resumo geral">
-      <div class="kpi-cell">
-        <span class="kpi-lbl">Total de baús</span>
-        <span class="kpi-val" id="sumTotalChests">0</span>
+  <main class="app-shell">
+    <section class="hero-band" aria-label="Resumo da temporada">
+      <div class="hero-card">
+        <div class="stats-grid-3">
+          <div class="stat-box gold">
+            <span class="stat-lbl">Total de baús</span>
+            <span class="stat-val" id="sumTotalChests">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl">Recorde em partida</span>
+            <span class="stat-val" id="sumBestMatch">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl">Tesouros</span>
+            <span class="stat-val" id="sumTreasures">0</span>
+          </div>
+        </div>
       </div>
-      <div class="kpi-cell">
-        <span class="kpi-lbl">Recorde em partida</span>
-        <span class="kpi-val" id="sumBestMatch">0</span>
-      </div>
-      <div class="kpi-cell">
-        <span class="kpi-lbl">Tesouros</span>
-        <span class="kpi-val" id="sumTreasures">0</span>
-      </div>
-      <div class="kpi-cell accent">
-        <span class="kpi-lbl">Loja Pirata</span>
-        <span class="kpi-val" id="psOddsBadge">1 / 137.500</span>
+
+      <div class="hero-card event-card">
+        <div class="event-top">
+          <span class="event-title">Acesso à Loja Pirata</span>
+          <button id="thBtn" class="th-toggle" onclick="toggleTreasureHour()" title="Última Hora do Tesouro: sábado das 13h20 às 15h20 (Automático / Ligado / Desligado)">
+            Hora do Tesouro: <span id="thStatusTxt">AUTO</span>
+          </button>
+        </div>
+        <div class="event-metrics">
+          <span class="odds-big" id="psOddsBadge">1 / 137.500</span>
+          <div class="em-item highlight">
+            <span class="val" id="psNextChestPct">0,000727%</span>
+            <span class="lbl" id="psNextChestLbl">Próximo baú</span>
+          </div>
+          <div class="em-item">
+            <span class="val" id="psCumulPct">0,0000%</span>
+            <span class="lbl">Acumulada (<span id="psChestsUsed">0</span> baús)</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="psProgressBar"></div>
+        </div>
       </div>
     </section>
 
@@ -909,6 +1106,17 @@
           </div>
         </div>
 
+        <div class="lb-cols">
+          <span>#</span>
+          <span>Jogador</span>
+          <span>Hoje</span>
+          <span>Recorde</span>
+          <span>Média</span>
+          <span>Últ.</span>
+          <span>Vit.</span>
+          <span id="lbMainColHead">Baús</span>
+        </div>
+
         <div id="rankingContainer" class="list">
           <div class="empty">Sincronizando dados...</div>
         </div>
@@ -918,49 +1126,25 @@
         </div>
       </section>
 
-      <section class="panel widget-wrap checklist-panel" id="widgetChecklist">
-        <div class="w-header">
-          <h2 class="w-title">Metas de tesouros</h2>
-          <button id="thBtn" class="th-toggle" onclick="toggleTreasureHour()" title="Última Hora do Tesouro: sábado das 13h20 às 15h20 (Automático / Ligado / Desligado)">
-            Hora do Tesouro: <span id="thStatusTxt">AUTO</span>
-          </button>
-        </div>
-
-        <div class="pirate-goal-card">
-          <div class="pg-top">
-            <span class="pg-label">Chances para Loja Pirata</span>
-          </div>
-          <div class="pg-metrics">
-            <div class="pg-m highlight">
-              <span class="val" id="psNextChestPct">0,000727%</span>
-              <span class="lbl" id="psNextChestLbl">Próximo baú</span>
-            </div>
-            <div class="pg-m">
-              <span class="val" id="psCumulPct">0,0000%</span>
-              <span class="lbl">Acumulada (<span id="psChestsUsed">0</span> baús)</span>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="section-head" style="margin-bottom:8px;">
-            <span class="section-title">Prêmios da temporada</span>
-          </div>
-          <div id="checklistContainer" class="checklist"></div>
-        </div>
-
-        <div>
-          <div class="section-head" style="margin-bottom:8px;">
-            <span class="section-title">Skins douradas</span>
+      <div class="right-stack" id="widgetChecklist">
+        <section class="panel">
+          <div class="w-header">
+            <h2 class="w-title">Skins douradas</h2>
             <span id="goldSkinsSummary" class="section-summary">0 / 5 obtidas, faltam 5</span>
           </div>
-          <div id="goldSkinsContainer" class="checklist"></div>
-        </div>
+          <div id="goldSkinsContainer" class="skins-grid"></div>
+        </section>
 
-        <div class="footer-bar">
-          <span>Prêmios únicos não repetem</span>
-        </div>
-      </section>
+        <section class="panel">
+          <div class="w-header">
+            <h2 class="w-title">Prêmios da temporada</h2>
+          </div>
+          <div id="checklistContainer" class="checklist"></div>
+          <div class="footer-bar">
+            <span>Prêmios únicos não repetem</span>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -1027,13 +1211,12 @@
       <div class="theme-group">
         <span class="theme-label">Cor de destaque</span>
         <div class="theme-chips">
-          <button class="color-chip" data-color="#d4a843" style="background:#d4a843" onclick="setHighlightColor('#d4a843')" title="Dourado Seco (Padrão)" aria-label="Dourado Seco"></button>
-          <button class="color-chip" data-color="#facc15" style="background:#facc15" onclick="setHighlightColor('#facc15')" title="Ouro Vivo" aria-label="Ouro Vivo"></button>
-          <button class="color-chip" data-color="#7aa2b8" style="background:#7aa2b8" onclick="setHighlightColor('#7aa2b8')" title="Ardósia" aria-label="Ardósia"></button>
-          <button class="color-chip" data-color="#c084fc" style="background:#c084fc" onclick="setHighlightColor('#c084fc')" title="Roxo" aria-label="Roxo"></button>
-          <button class="color-chip" data-color="#fb923c" style="background:#fb923c" onclick="setHighlightColor('#fb923c')" title="Laranja" aria-label="Laranja"></button>
-          <button class="color-chip" data-color="#5cb874" style="background:#5cb874" onclick="setHighlightColor('#5cb874')" title="Verde" aria-label="Verde"></button>
-          <button class="color-chip" data-color="#d97777" style="background:#d97777" onclick="setHighlightColor('#d97777')" title="Carmim" aria-label="Carmim"></button>
+          <button class="color-chip" data-color="#f5b82e" style="background:#f5b82e" onclick="setHighlightColor('#f5b82e')" title="Ouro Fortnite (Padrão)" aria-label="Ouro Fortnite"></button>
+          <button class="color-chip" data-color="#38bdf8" style="background:#38bdf8" onclick="setHighlightColor('#38bdf8')" title="Azul Raro" aria-label="Azul Raro"></button>
+          <button class="color-chip" data-color="#c084fc" style="background:#c084fc" onclick="setHighlightColor('#c084fc')" title="Roxo Épico" aria-label="Roxo Épico"></button>
+          <button class="color-chip" data-color="#fb923c" style="background:#fb923c" onclick="setHighlightColor('#fb923c')" title="Laranja Lendário" aria-label="Laranja Lendário"></button>
+          <button class="color-chip" data-color="#22c55e" style="background:#22c55e" onclick="setHighlightColor('#22c55e')" title="Verde Incomum" aria-label="Verde Incomum"></button>
+          <button class="color-chip" data-color="#ef4444" style="background:#ef4444" onclick="setHighlightColor('#ef4444')" title="Vermelho" aria-label="Vermelho"></button>
           <label class="color-input-wrap" title="Cor personalizada">
             <input type="color" id="themeCustomColor" onchange="setHighlightColor(this.value)">
             <span>Livre</span>
@@ -1044,10 +1227,10 @@
       <div class="theme-group">
         <span class="theme-label">Fundo</span>
         <div class="theme-btn-group">
-          <button class="theme-btn" data-bg="default" onclick="setBgTheme('default')">Grafite Fosco</button>
+          <button class="theme-btn" data-bg="default" onclick="setBgTheme('default')">Tracker Dark</button>
           <button class="theme-btn" data-bg="amoled" onclick="setBgTheme('amoled')">Preto AMOLED</button>
-          <button class="theme-btn" data-bg="midnight" onclick="setBgTheme('midnight')">Azul Noturno</button>
-          <button class="theme-btn" data-bg="cyberpunk" onclick="setBgTheme('cyberpunk')">Roxo Escuro</button>
+          <button class="theme-btn" data-bg="midnight" onclick="setBgTheme('midnight')">Grafite</button>
+          <button class="theme-btn" data-bg="cyberpunk" onclick="setBgTheme('cyberpunk')">Obsidiana</button>
         </div>
       </div>
 
@@ -1195,11 +1378,11 @@
     ];
 
     const GOLD_SKINS_DEFS = [
-      { key: 'gold_asap', name: 'A$AP Rocky (Ouro Maciço)', match: /a\$ap|\basap\b/i },
-      { key: 'gold_uzi', name: 'Lil Uzi Vert (Ouro Maciço)', match: /\buzi\b/i },
-      { key: 'gold_miku', name: 'Hatsune Miku (Ouro Maciço)', match: /\bmiku\b|hatsune/i },
-      { key: 'gold_teto', name: 'Kasane Teto (Ouro Maciço)', match: /\bteto\b|kasane/i },
-      { key: 'gold_captainx', name: 'Capitão X (Ouro Maciço)', match: /captain\s*x|capit[ãa]o\s*x/i }
+      { key: 'gold_asap', name: 'A$AP Rocky', match: /a\$ap|\basap\b|rugahand/i, img: 'https://fortnite-api.com/images/cosmetics/br/character_spillstrike/icon.png' },
+      { key: 'gold_uzi', name: 'Lil Uzi Vert', match: /\buzi\b/i, img: 'https://fortnite-api.com/images/cosmetics/br/character_rumbashowy/icon.png' },
+      { key: 'gold_miku', name: 'Hatsune Miku', match: /\bmiku\b|hatsune/i, img: 'https://fortnite-api.com/images/cosmetics/br/character_fledgravel/icon.png' },
+      { key: 'gold_teto', name: 'Kasane Teto', match: /\bteto\b|kasane/i, img: 'https://fortnite-api.com/images/cosmetics/br/character_yarnpuzzling/icon.png' },
+      { key: 'gold_captainx', name: 'Capitão X', match: /captain\s*x|capit[ãa]o\s*x/i, img: 'https://fortnite-api.com/images/cosmetics/br/character_juniperburlapgold/icon.png' }
     ];
 
     const params = new URLSearchParams(window.location.search);
@@ -1245,40 +1428,40 @@
        PERSONALIZACAO DE CORES (LOCALSTORAGE)
        ========================================== */
     const DEFAULT_THEME = {
-      highlight: '#d4a843',
+      highlight: '#f5b82e',
       bgTheme: 'default'
     };
 
     const BG_THEMES = {
       default: {
-        bodyBg: '#111214',
-        hudBg: 'rgba(23, 24, 27, 0.94)',
-        hudRow: 'rgba(30, 32, 37, 0.94)',
-        hudRowHover: 'rgba(40, 43, 50, 0.98)'
+        bodyBg: '#0f131a',
+        hudBg: '#171d28',
+        hudRow: '#1e2635',
+        hudRowHover: '#263144'
       },
       amoled: {
         bodyBg: '#000000',
-        hudBg: 'rgba(10, 10, 12, 0.96)',
-        hudRow: 'rgba(18, 18, 20, 0.94)',
-        hudRowHover: 'rgba(28, 28, 32, 0.98)'
+        hudBg: '#0a0b0e',
+        hudRow: '#14161b',
+        hudRowHover: '#1d2028'
       },
       midnight: {
-        bodyBg: '#0a0f18',
-        hudBg: 'rgba(16, 23, 36, 0.94)',
-        hudRow: 'rgba(24, 34, 52, 0.92)',
-        hudRowHover: 'rgba(34, 48, 72, 0.96)'
+        bodyBg: '#0e0f12',
+        hudBg: '#15171c',
+        hudRow: '#1b1e24',
+        hudRowHover: '#232730'
       },
       cyberpunk: {
-        bodyBg: '#110b18',
-        hudBg: 'rgba(24, 15, 34, 0.94)',
-        hudRow: 'rgba(34, 22, 48, 0.92)',
-        hudRowHover: 'rgba(48, 32, 68, 0.96)'
+        bodyBg: '#12101a',
+        hudBg: '#1a1626',
+        hudRow: '#241e35',
+        hudRowHover: '#2f2746'
       }
     };
 
     function getSavedTheme() {
       try {
-        const raw = localStorage.getItem('fortnite_chest_hud_theme_v2');
+        const raw = localStorage.getItem('fortnite_chest_hud_theme_v3');
         return raw ? { ...DEFAULT_THEME, ...JSON.parse(raw) } : { ...DEFAULT_THEME };
       } catch (e) {
         return { ...DEFAULT_THEME };
@@ -1287,7 +1470,7 @@
 
     function saveTheme(theme) {
       try {
-        localStorage.setItem('fortnite_chest_hud_theme_v2', JSON.stringify(theme));
+        localStorage.setItem('fortnite_chest_hud_theme_v3', JSON.stringify(theme));
       } catch (e) {}
     }
 
@@ -1707,10 +1890,13 @@
       if (elNextPct) elNextPct.textContent = psObtained ? '100% (OBTIDO)' : `${(psNextP * 100).toFixed(6).replace('.', ',')}%`;
 
       const elNextLbl = document.getElementById('psNextChestLbl');
-      if (elNextLbl) elNextLbl.textContent = psObtained ? 'META CONCLUÍDA' : `CHANCE NO PRÓXIMO BAÚ (#${nextChestNumber})`;
+      if (elNextLbl) elNextLbl.textContent = psObtained ? 'Meta concluída' : `Próximo baú (#${nextChestNumber.toLocaleString('pt-BR')})`;
 
       const elCumul = document.getElementById('psCumulPct');
       if (elCumul) elCumul.textContent = `${(cumulProb * 100).toFixed(4).replace('.', ',')}%`;
+
+      const elProg = document.getElementById('psProgressBar');
+      if (elProg) elProg.style.width = `${Math.min(100, cumulProb * 100).toFixed(2)}%`;
 
       const elChestsUsed = document.getElementById('psChestsUsed');
       if (elChestsUsed) elChestsUsed.textContent = totalChests.toLocaleString('pt-BR');
@@ -1771,14 +1957,12 @@
       }
       if (goldSkinsContainer) {
         goldSkinsContainer.innerHTML = skinStates.map(s => `
-          <div class="chk-row ${s.done ? 'done' : ''}" onclick="togglePrizeCheck('${s.key}', ${s.done})">
-            <div class="chk-box">${s.done ? '✓' : ''}</div>
-            <div class="chk-name">
-              <span class="n-txt">${s.name}</span>
+          <div class="skin-card ${s.done ? 'done' : ''}" onclick="togglePrizeCheck('${s.key}', ${s.done})" title="${escapeHtml(s.name)}">
+            <div class="skin-thumb">
+              ${s.img ? `<img src="${s.img}" alt="${escapeHtml(s.name)}" loading="lazy" onerror="this.style.display='none'">` : ''}
+              <span class="skin-state">${s.done ? 'CONSEGUIDA' : 'FALTA'}</span>
             </div>
-            <div class="chk-odds">
-              <span class="o-main" style="color:${s.done ? 'var(--hud-green)' : 'var(--hud-highlight)'}">${s.done ? 'CONSEGUIDA' : 'FALTA'}</span>
-            </div>
+            <div class="skin-caption">${escapeHtml(s.name)}</div>
           </div>
         `).join('');
       }
@@ -1862,6 +2046,9 @@
         return;
       }
 
+      const lbHead = document.getElementById('lbMainColHead');
+      if (lbHead) lbHead.textContent = isCompact ? 'Baús' : (sortLabels[currentSort] || 'Baús');
+
       container.innerHTML = players.map((p, idx) => {
         const rank = idx + 1;
         const rankClass = rank <= 3 ? `rank-${rank}` : '';
@@ -1881,6 +2068,14 @@
              ${p.wins ? `<span>· VIT: <b>${p.wins}</b></span>` : ''}
              ${p.treasuresCount ? `<span>· TES: <b>${p.treasuresCount}</b></span>` : ''}`;
 
+        const extraCols = isCompact ? '' : `
+          <span class="col-extra ${currentSort === 'todayChests' ? 'active-col' : ''}">${p.todayChests || 0}</span>
+          <span class="col-extra ${currentSort === 'bestMatch' ? 'active-col' : ''}">${p.bestMatch || 0}</span>
+          <span class="col-extra ${currentSort === 'avgChests' ? 'active-col' : ''}">${p.avgChests || 0}</span>
+          <span class="col-extra">${lastVal !== null ? lastVal : 0}</span>
+          <span class="col-extra">${p.wins || 0}</span>
+        `;
+
         return `
           <div>
             <div class="row ${rankClass}" ${isCompact ? '' : `onclick="toggleDetails('${p.id}')"`}>
@@ -1892,6 +2087,7 @@
                 </div>
                 <div class="p-sub">${subHtml}</div>
               </div>
+              ${extraCols}
               <div class="p-score">
                 <span class="main-val">${Number(mainMetric || 0).toLocaleString('pt-BR')}</span>
                 <span class="sub-lbl">${isCompact ? 'BAÚS' : (sortLabels[currentSort] || 'BAÚS')}</span>
