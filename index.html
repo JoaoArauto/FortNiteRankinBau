@@ -995,6 +995,12 @@
       <!-- Checklist dos 7 Prêmios em Português -->
       <div id="checklistContainer" class="checklist"></div>
 
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-bottom:8px; border-bottom:1px solid var(--hud-border);">
+        <span style="font-size:14px; font-weight:600; color:var(--text); text-transform:uppercase;">Skins douradas</span>
+        <span id="goldSkinsSummary" style="font-size:12px; font-weight:600; color:var(--hud-highlight);">0 / 5 obtidas, faltam 5</span>
+      </div>
+      <div id="goldSkinsContainer" class="checklist"></div>
+
       <div class="footer-bar">
         <span>Prêmios únicos não repetem</span>
       </div>
@@ -1244,6 +1250,14 @@
         thBoost: 1,
         canRepeat: true
       }
+    ];
+
+    const GOLD_SKINS_DEFS = [
+      { key: 'gold_asap', name: 'A$AP Rocky (Ouro Maciço)', match: /a\$ap|\basap\b/i },
+      { key: 'gold_uzi', name: 'Lil Uzi Vert (Ouro Maciço)', match: /\buzi\b/i },
+      { key: 'gold_miku', name: 'Hatsune Miku (Ouro Maciço)', match: /\bmiku\b|hatsune/i },
+      { key: 'gold_teto', name: 'Kasane Teto (Ouro Maciço)', match: /\bteto\b|kasane/i },
+      { key: 'gold_captainx', name: 'Capitão X (Ouro Maciço)', match: /captain\s*x|capit[ãa]o\s*x/i }
     ];
 
     const params = new URLSearchParams(window.location.search);
@@ -1796,6 +1810,32 @@
           </div>
         `;
       }).join('');
+
+      const goldSkinsContainer = document.getElementById('goldSkinsContainer');
+      const goldSummary = document.getElementById('goldSkinsSummary');
+      const allTreasureItems = players.flatMap(p => (p.treasuresList || []).map(t => String(t.item || '')));
+      const skinItems = allTreasureItems.filter(it => !/pickaxe|back bling|gauntlet|vehicle|loading screen|jam track|music track/i.test(it));
+      const skinStates = GOLD_SKINS_DEFS.map(s => {
+        const done = typeof manual[s.key] === 'boolean' ? manual[s.key] : skinItems.some(it => s.match.test(it));
+        return { ...s, done };
+      });
+      if (goldSummary) {
+        const got = skinStates.filter(s => s.done).length;
+        goldSummary.textContent = `${got} / ${skinStates.length} obtidas, faltam ${skinStates.length - got}`;
+      }
+      if (goldSkinsContainer) {
+        goldSkinsContainer.innerHTML = skinStates.map(s => `
+          <div class="chk-row ${s.done ? 'done' : ''}" onclick="togglePrizeCheck('${s.key}', ${s.done})">
+            <div class="chk-box">${s.done ? '✓' : ''}</div>
+            <div class="chk-name">
+              <span class="n-txt">${s.name}</span>
+            </div>
+            <div class="chk-odds">
+              <span class="o-main" style="color:${s.done ? 'var(--hud-green)' : 'var(--hud-highlight)'}">${s.done ? 'CONSEGUIDA' : 'FALTA'}</span>
+            </div>
+          </div>
+        `).join('');
+      }
     }
 
     function render() {
