@@ -6,35 +6,31 @@
   <title>Ranking de Baús & Loja Pirata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Grafite escuro fosco + dourado seco */
-      --hud-bg: rgba(23, 24, 27, 0.94);
-      --hud-row: rgba(30, 32, 37, 0.94);
-      --hud-row-hover: rgba(40, 43, 50, 0.98);
-      --hud-border: rgba(244, 244, 245, 0.09);
-      --hud-accent: #e4e5e9;
+      --hud-bg: #15171c;
+      --hud-row: #1b1e24;
+      --hud-row-hover: #232730;
+      --hud-border: rgba(240, 242, 245, 0.08);
+      --hud-accent: #e4e6eb;
       --hud-highlight: #d4a843;
-      --hud-cyan: #7aa2b8;
-      --hud-green: #5cb874;
-      --text: #f1f2f4;
-      --muted: #9699a2;
+      --hud-green: #4fa968;
+      --hud-danger: #d96b6b;
+      --text: #eef0f3;
+      --muted: #8b919c;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      background: #111214;
+      background: #0e0f12;
       color: var(--text);
-      font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
-      font-size: 15px;
-      line-height: 1.25;
-      user-select: none;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
     }
 
     body.obs-mode,
@@ -42,22 +38,23 @@
       background: transparent !important;
     }
 
-    body.obs-mode .hide-obs {
-      display: none !important;
-    }
+    body.obs-mode .hide-obs { display: none !important; }
+    body.obs-mode .app-shell { padding: 8px; max-width: none; }
+    body.obs-mode .panel,
+    body.obs-mode .kpi-strip { background: rgba(21, 23, 28, 0.94); }
 
-    body.compact-mode .widgets-grid {
-      justify-content: flex-start;
-      width: fit-content;
-      max-width: none;
-      margin: 0;
-      padding: 4px;
-    }
-    body.compact-mode .widget-wrap {
+    body.single-widget .kpi-strip { display: none; }
+    body.single-widget .workspace-grid { grid-template-columns: 1fr; max-width: 540px; }
+
+    body.compact-mode .app-shell { padding: 4px; max-width: none; margin: 0; }
+    body.compact-mode .workspace-grid { display: block; width: fit-content; max-width: none; margin: 0; }
+    body.compact-mode .widgets-grid { justify-content: flex-start; width: fit-content; max-width: none; margin: 0; padding: 4px; }
+    body.compact-mode .widget-wrap,
+    body.compact-mode .panel {
       width: max-content;
       max-width: none;
       padding: 6px 8px;
-      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      border-radius: 6px;
     }
     body.compact-mode .w-header,
     body.compact-mode .w-bar,
@@ -67,85 +64,126 @@
     body.compact-mode .list { gap: 4px; }
     body.compact-mode .row {
       padding: 4px 8px;
-      gap: 6px;
-      grid-template-columns: 20px 1fr auto;
+      gap: 8px;
+      grid-template-columns: 22px 1fr auto;
       cursor: default;
     }
-    body.compact-mode .pos { width: 20px; height: 20px; font-size: 11px; }
+    body.compact-mode .pos { width: 22px; height: 22px; font-size: 11px; }
     body.compact-mode .p-info { min-width: max-content; gap: 0; }
-    body.compact-mode .p-name { font-size: 14px; line-height: 1.05; overflow: visible; text-overflow: clip; }
-    body.compact-mode .p-sub { font-size: 11px; line-height: 1.05; overflow: visible; }
-    body.compact-mode .p-score .main-val { font-size: 17px; }
+    body.compact-mode .p-name { font-size: 13px; line-height: 1.2; overflow: visible; text-overflow: clip; }
+    body.compact-mode .p-sub { font-size: 11px; line-height: 1.2; overflow: visible; }
+    body.compact-mode .p-score .main-val { font-size: 16px; }
     body.compact-mode .p-score .sub-lbl { font-size: 10px; }
 
-    .widgets-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 16px;
-      max-width: 1140px;
+    /* Shell principal */
+    .app-shell {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 20px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    /* Painel grafite fosco */
-    .widget-wrap {
-      width: 100%;
-      max-width: 530px;
+    /* Barra superior */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hud-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Faixa de KPIs */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       background: var(--hud-bg);
       border: 1px solid var(--hud-border);
-      border-top: 2px solid var(--hud-highlight);
-      box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
-      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-      padding: 16px;
+      border-radius: 6px;
+      overflow: hidden;
     }
 
-    /* Cabeçalho */
+    .kpi-cell {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-right: 1px solid var(--hud-border);
+    }
+
+    .kpi-cell:last-child { border-right: none; }
+
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-cell.accent .kpi-val { color: var(--hud-highlight); }
+
+    /* Grade de 2 colunas */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel, .widget-wrap {
+      width: 100%;
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+    }
+
     .w-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--hud-border);
     }
 
     .w-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 18px;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    .w-stats-inline {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .hud-chip {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--hud-border);
-      padding: 4px 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hud-chip b {
-      color: var(--text);
-      font-weight: 600;
       font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
     }
 
-    /* Barra de abas */
     .w-bar {
       display: flex;
       align-items: center;
@@ -155,65 +193,70 @@
     }
 
     .tabs {
-      display: flex;
-      gap: 4px;
+      display: inline-flex;
+      background: #101216;
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .tab {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--hud-border);
+      background: transparent;
+      border: none;
+      border-radius: 4px;
       color: var(--muted);
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 14px;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
       padding: 4px 10px;
       cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .tab:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
-    }
+    .tab:hover { color: var(--text); }
 
     .tab.active {
       background: var(--hud-highlight);
-      border-color: var(--hud-highlight);
       color: #111214;
       font-weight: 600;
-    }
-
-    .mini-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.05);
+      justify-content: center;
+      gap: 6px;
+      background: var(--hud-row);
       border: 1px solid var(--hud-border);
+      border-radius: 6px;
       color: var(--text);
-      font-family: "Barlow Condensed", sans-serif;
+      font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-weight: 500;
+      padding: 6px 12px;
       cursor: pointer;
       text-decoration: none;
       transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(244, 244, 245, 0.25);
+      background: var(--hud-row-hover);
+      border-color: rgba(240, 242, 245, 0.2);
     }
 
+    .icon-btn:active { transform: scale(0.98); }
+
     .icon-btn.primary {
-      background: rgba(212, 168, 67, 0.14);
-      color: var(--hud-highlight);
-      border-color: rgba(212, 168, 67, 0.4);
+      background: var(--hud-highlight);
+      color: #111214;
+      border-color: var(--hud-highlight);
+      font-weight: 600;
+    }
+
+    .icon-btn.primary:hover {
+      background: #dfba5b;
+      border-color: #dfba5b;
     }
 
     /* Lista de Jogadores */
@@ -221,47 +264,39 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      margin-top: 12px;
     }
 
     .row {
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
-      border-left: 4px solid rgba(244, 244, 245, 0.2);
-      padding: 8px 12px;
+      border-left: 3px solid rgba(240, 242, 245, 0.16);
+      border-radius: 6px;
+      padding: 10px 12px;
       display: grid;
-      grid-template-columns: 30px 1fr auto;
+      grid-template-columns: 28px 1fr auto;
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .row:hover {
-      background: var(--hud-row-hover);
-    }
-
-    .row.rank-1 {
-      border-left-color: var(--hud-highlight);
-      background: var(--hud-row);
-    }
-
-    .row.rank-2 {
-      border-left-color: #a1a6b0;
-    }
-
-    .row.rank-3 {
-      border-left-color: #9b6b43;
-    }
+    .row:hover { background: var(--hud-row-hover); }
+    .row.rank-1 { border-left-color: var(--hud-highlight); }
+    .row.rank-2 { border-left-color: #a6acb8; }
+    .row.rank-3 { border-left-color: #a8754b; }
 
     .pos {
       width: 28px;
       height: 28px;
+      border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 600;
-      background: rgba(0, 0, 0, 0.32);
+      background: #101216;
       color: var(--muted);
       border: 1px solid var(--hud-border);
     }
@@ -286,7 +321,7 @@
     }
 
     .p-name {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -298,15 +333,15 @@
       font-size: 11px;
       font-weight: 600;
       padding: 2px 6px;
-      background: rgba(92, 184, 116, 0.14);
+      border-radius: 4px;
+      background: rgba(79, 169, 104, 0.14);
       color: var(--hud-green);
-      border: 1px solid rgba(92, 184, 116, 0.32);
-      text-transform: uppercase;
+      border: 1px solid rgba(79, 169, 104, 0.32);
     }
 
     .p-sub {
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 400;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -314,12 +349,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
     }
 
-    .p-sub b {
-      color: var(--text);
-      font-weight: 600;
-    }
+    .p-sub b { color: var(--text); font-weight: 600; }
 
     .p-score {
       text-align: right;
@@ -329,106 +362,104 @@
     }
 
     .p-score .main-val {
-      font-size: 24px;
+      font-family: var(--mono);
+      font-size: 18px;
       font-weight: 600;
       color: var(--text);
-      line-height: 1;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
 
-    .rank-1 .p-score .main-val {
-      color: var(--hud-highlight);
-    }
+    .rank-1 .p-score .main-val { color: var(--hud-highlight); }
 
     .p-score .sub-lbl {
       font-size: 11px;
       font-weight: 500;
       color: var(--muted);
-      text-transform: uppercase;
     }
 
     /* Gaveta de últimas partidas */
     .drawer {
       display: none;
-      background: #141518;
+      background: #101216;
       border: 1px solid var(--hud-border);
       border-top: none;
-      margin: 0 4px 4px 4px;
-      padding: 8px 12px;
-      font-size: 13px;
+      border-radius: 0 0 6px 6px;
+      margin: -4px 4px 4px;
+      padding: 10px 12px;
+      font-size: 12px;
     }
 
-    .drawer.open {
-      display: block;
-    }
+    .drawer.open { display: block; }
 
     .drawer-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       color: var(--muted);
       font-size: 12px;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .mini-table td {
-      padding: 4px;
-      border-bottom: 1px solid rgba(244, 244, 245, 0.06);
-      color: var(--muted);
       font-weight: 500;
     }
 
-    .mini-table tr:last-child td {
-      border-bottom: none;
+    .mini-table { width: 100%; border-collapse: collapse; }
+
+    .mini-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(240, 242, 245, 0.06);
+      color: var(--muted);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
     }
+
+    .mini-table tr:last-child td { border-bottom: none; }
 
     .mini-table td.c-chests {
       text-align: right;
       color: var(--text);
+      font-family: var(--mono);
       font-weight: 600;
     }
 
     .empty {
       text-align: center;
-      padding: 20px 12px;
+      padding: 24px 12px;
       color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
     }
 
     .footer-bar {
-      margin-top: 8px;
+      margin-top: 12px;
       padding-top: 8px;
       border-top: 1px solid var(--hud-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 400;
       color: var(--muted);
     }
 
-    /* ==========================================
-       WIDGET 2: OBJETIVO LOJA PIRATA & METAS
-       ========================================== */
+    /* Checklist, Hora do Tesouro e Skins Douradas */
+    .checklist-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .th-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 13px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
       cursor: pointer;
       border: 1px solid var(--hud-border);
-      background: rgba(0, 0, 0, 0.3);
+      background: var(--hud-row);
       color: var(--muted);
       transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -439,12 +470,11 @@
       border-color: rgba(212, 168, 67, 0.45);
     }
 
-    /* Card Missão Principal: Loja Pirata */
     .pirate-goal-card {
-      margin-top: 12px;
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
-      border-left: 4px solid var(--hud-highlight);
+      border-left: 3px solid var(--hud-highlight);
+      border-radius: 6px;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -459,49 +489,61 @@
     }
 
     .pg-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 600;
-      text-transform: uppercase;
       color: var(--text);
     }
 
     .pg-metrics {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(0, 0, 0, 0.25);
+      gap: 12px;
+      background: #101216;
       border: 1px solid var(--hud-border);
+      border-radius: 4px;
       padding: 8px 12px;
     }
 
-    .pg-m {
-      display: flex;
-      flex-direction: column;
-    }
+    .pg-m { display: flex; flex-direction: column; gap: 2px; }
 
     .pg-m .val {
-      font-size: 19px;
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pg-m.highlight .val { color: var(--hud-highlight); }
+
+    .pg-m .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hud-border);
+    }
+
+    .section-title {
+      font-size: 13px;
       font-weight: 600;
       color: var(--text);
     }
 
-    .pg-m.highlight .val {
-      color: var(--hud-highlight);
-    }
-
-    .pg-m .lbl {
+    .section-summary {
       font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--hud-highlight);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Lista de Prêmios */
     .checklist {
-      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -510,29 +552,29 @@
     .chk-row {
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
-      border-left: 3px solid rgba(244, 244, 245, 0.2);
+      border-left: 3px solid rgba(240, 242, 245, 0.16);
+      border-radius: 6px;
       padding: 8px 10px;
       display: grid;
-      grid-template-columns: 20px 1fr auto;
+      grid-template-columns: 18px 1fr auto;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       cursor: pointer;
       transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .chk-row:hover {
-      background: var(--hud-row-hover);
-    }
+    .chk-row:hover { background: var(--hud-row-hover); }
 
     .chk-row.done {
       border-left-color: var(--hud-green);
-      opacity: 0.68;
+      opacity: 0.72;
     }
 
     .chk-box {
       width: 18px;
       height: 18px;
-      background: rgba(0, 0, 0, 0.35);
+      border-radius: 4px;
+      background: #101216;
       border: 1px solid var(--muted);
       display: flex;
       align-items: center;
@@ -552,8 +594,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 600;
-      font-size: 15px;
+      flex-wrap: wrap;
+      font-weight: 500;
+      font-size: 13px;
       color: var(--text);
     }
 
@@ -566,6 +609,7 @@
       font-size: 11px;
       font-weight: 600;
       padding: 2px 6px;
+      border-radius: 4px;
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       border: 1px solid var(--hud-border);
@@ -576,78 +620,38 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
+      font-variant-numeric: tabular-nums;
     }
 
     .chk-odds .o-main {
-      font-size: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 600;
       color: var(--text);
     }
 
     .chk-odds .o-sub {
       font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    /* ==========================================
-       BOTAO FLUTUANTE OBS & MODAL
-       ========================================== */
-    .obs-floating {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .obs-fab-btn.secondary {
-      background: var(--hud-bg);
-      color: var(--hud-highlight);
-      border: 1px solid var(--hud-border);
-    }
-
-    .obs-fab-btn.secondary:hover {
-      background: var(--hud-row-hover);
-      border-color: var(--hud-highlight);
-    }
-
-    /* Modal de Personalizacao de Cores */
-    .theme-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .theme-label {
-      font-size: 13px;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--muted);
     }
 
-    .theme-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    /* Modais e controles de tema / rádio / OBS */
+    .theme-group { display: flex; flex-direction: column; gap: 8px; }
+    .theme-label { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .theme-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .color-chip {
-      width: 32px;
-      height: 32px;
-      border-radius: 3px;
-      border: 2px solid rgba(244, 244, 245, 0.22);
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: 2px solid rgba(240, 242, 245, 0.22);
       cursor: pointer;
       transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
       padding: 0;
     }
 
-    .color-chip:hover, .color-chip.active {
-      border-color: var(--text);
-    }
+    .color-chip:hover, .color-chip.active { border-color: var(--text); }
 
     .color-input-wrap {
       display: inline-flex;
@@ -656,17 +660,17 @@
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
       padding: 4px 8px;
-      border-radius: 3px;
-      font-size: 13px;
-      font-weight: 600;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .color-input-wrap input[type="color"] {
       -webkit-appearance: none;
       border: none;
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       cursor: pointer;
       background: transparent;
       padding: 0;
@@ -682,17 +686,18 @@
       background: var(--hud-row);
       color: var(--text);
       border: 1px solid var(--hud-border);
+      border-radius: 6px;
       padding: 8px 12px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
       text-align: center;
     }
 
     .theme-btn:hover, .theme-btn.active {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(212, 168, 67, 0.14);
       border-color: var(--hud-highlight);
       color: var(--hud-highlight);
     }
@@ -701,47 +706,17 @@
       background: transparent;
       color: var(--muted);
       border: 1px dashed var(--hud-border);
-      padding: 8px;
+      border-radius: 6px;
+      padding: 8px 12px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-      margin-top: 4px;
     }
 
-    .theme-reset-btn:hover {
-      color: #d97777;
-      border-color: #d97777;
-    }
+    .theme-reset-btn:hover { color: var(--hud-danger); border-color: var(--hud-danger); }
 
-    .obs-fab-btn {
-      background: var(--hud-highlight);
-      color: #111214;
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 8px 16px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .obs-fab-btn:hover {
-      background: #dfba5b;
-    }
-
-    .obs-fab-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* ==========================================
-       RADIO YOUTUBE MUSIC
-       ========================================== */
     .radio-mini-dock {
       position: fixed;
       bottom: 16px;
@@ -749,67 +724,49 @@
       z-index: 9998;
       background: var(--hud-bg);
       border: 1px solid var(--hud-highlight);
-      border-radius: 3px;
-      padding: 6px 12px;
+      border-radius: 6px;
+      padding: 8px 12px;
       display: none;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
-      user-select: none;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
     }
 
-    .radio-mini-dock.active {
-      display: inline-flex;
-    }
+    .radio-mini-dock.active { display: inline-flex; }
 
     .radio-dock-label {
       font-size: 13px;
       font-weight: 600;
       color: var(--hud-highlight);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .radio-dock-btn {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--hud-row);
       border: 1px solid var(--hud-border);
       color: var(--text);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 3px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
       cursor: pointer;
       transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .radio-dock-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-    }
-
-    .radio-dock-btn.danger:hover {
-      background: rgba(217, 119, 119, 0.2);
-      border-color: #d97777;
-      color: #d97777;
-    }
+    .radio-dock-btn:hover { background: var(--hud-row-hover); }
+    .radio-dock-btn.danger:hover { border-color: var(--hud-danger); color: var(--hud-danger); }
 
     .radio-player-box {
       width: 100%;
       height: 200px;
-      border-radius: 3px;
+      border-radius: 6px;
       overflow: hidden;
       background: #0b0c0e;
       border: 1px solid var(--hud-border);
       position: relative;
     }
 
-    .radio-player-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
+    .radio-player-box iframe { width: 100%; height: 100%; border: none; }
 
     .obs-modal-backdrop {
       position: fixed;
@@ -822,16 +779,14 @@
       padding: 16px;
     }
 
-    .obs-modal-backdrop.active {
-      display: flex;
-    }
+    .obs-modal-backdrop.active { display: flex; }
 
     .obs-modal-card {
-      background: #17181b;
+      background: #15171c;
       border: 1px solid var(--hud-border);
       border-top: 2px solid var(--hud-highlight);
-      border-radius: 3px;
-      max-width: 500px;
+      border-radius: 6px;
+      max-width: 480px;
       width: 100%;
       padding: 20px;
       display: flex;
@@ -844,22 +799,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 600;
-      color: var(--hud-highlight);
+      color: var(--text);
       border-bottom: 1px solid var(--hud-border);
       padding-bottom: 10px;
     }
 
-    .obs-modal-sub {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .obs-modal-sub { font-size: 13px; color: var(--muted); }
 
     .obs-link-row {
       background: var(--hud-row);
       border: 1px solid var(--hud-border);
+      border-radius: 6px;
       padding: 10px 12px;
       display: flex;
       justify-content: space-between;
@@ -867,40 +819,25 @@
       gap: 12px;
     }
 
-    .ol-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .ol-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .ol-desc {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .ol-info { display: flex; flex-direction: column; gap: 2px; }
+    .ol-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .ol-desc { font-size: 12px; color: var(--muted); }
 
     .ol-copy-bar {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #111214;
+      background: #101216;
       border: 1px solid rgba(212, 168, 67, 0.45);
-      border-radius: 3px;
+      border-radius: 4px;
       color: var(--hud-highlight);
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 10px;
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
     }
 
     .ol-copy-bar:hover {
@@ -914,121 +851,128 @@
       border-color: var(--hud-green) !important;
       color: #111214 !important;
     }
+
+    @media (max-width: 860px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-cell:nth-child(2) { border-right: none; }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--hud-border); }
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="widgets-grid">
-    <!-- WIDGET 1: RANKING AO VIVO -->
-    <div class="widget-wrap" id="widgetRanking">
-      <div class="w-header">
-        <div class="w-title">
-          <span>RANKING DE BAÚS</span>
-        </div>
-        <div class="w-stats-inline">
-          <span class="hud-chip">TOTAL <b id="sumTotalChests">0</b></span>
-          <span class="hud-chip">RECORDE <b id="sumBestMatch">0</b></span>
-          <span class="hud-chip">TESOUROS <b id="sumTreasures">0</b></span>
-        </div>
+  <main class="app-shell">
+    <header class="topbar hide-obs">
+      <div class="brand">
+        <h1 class="brand-title">Ranking de Baús</h1>
       </div>
+      <div class="toolbar">
+        <a id="downloadBatBtn" href="connectr.bat" download="connectr.bat" onclick="downloadConnectr(event)" class="icon-btn primary" title="Baixar connectr.bat (abre o ChestCounter.exe e sincroniza)">
+          Baixar connectr
+        </a>
+        <button class="icon-btn" onclick="copyShareLink(this)" title="Copiar link" aria-label="Copiar link">Copiar link</button>
+        <button class="icon-btn" onclick="toggleRadioModal()" title="Rádio (YouTube Music)" aria-label="Abrir rádio">Rádio</button>
+        <button class="icon-btn" onclick="toggleThemeModal()" title="Personalizar cores" aria-label="Personalizar cores">Tema</button>
+        <button class="icon-btn" onclick="toggleObsModal()" title="Links para OBS Studio" aria-label="Links para OBS Studio">OBS</button>
+      </div>
+    </header>
 
-      <div class="w-bar hide-obs">
-        <div class="tabs">
-          <button class="tab active" onclick="setSort('totalChests', this)">Total</button>
-          <button class="tab" onclick="setSort('todayChests', this)">Hoje</button>
-          <button class="tab" onclick="setSort('bestMatch', this)">Recorde</button>
-          <button class="tab" onclick="setSort('avgChests', this)">Média</button>
-          <button class="tab" onclick="setSort('treasuresCount', this)">Tesouros</button>
+    <section class="kpi-strip" aria-label="Resumo geral">
+      <div class="kpi-cell">
+        <span class="kpi-lbl">Total de baús</span>
+        <span class="kpi-val" id="sumTotalChests">0</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-lbl">Recorde em partida</span>
+        <span class="kpi-val" id="sumBestMatch">0</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-lbl">Tesouros</span>
+        <span class="kpi-val" id="sumTreasures">0</span>
+      </div>
+      <div class="kpi-cell accent">
+        <span class="kpi-lbl">Loja Pirata</span>
+        <span class="kpi-val" id="psOddsBadge">1 / 137.500</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid widgets-grid">
+      <section class="panel widget-wrap" id="widgetRanking">
+        <div class="w-header">
+          <h2 class="w-title">Classificação</h2>
+          <div class="tabs w-bar hide-obs" style="margin:0;">
+            <button class="tab active" onclick="setSort('totalChests', this)">Total</button>
+            <button class="tab" onclick="setSort('todayChests', this)">Hoje</button>
+            <button class="tab" onclick="setSort('bestMatch', this)">Recorde</button>
+            <button class="tab" onclick="setSort('avgChests', this)">Média</button>
+            <button class="tab" onclick="setSort('treasuresCount', this)">Tesouros</button>
+          </div>
         </div>
 
-        <div class="mini-actions">
-          <a id="downloadBatBtn" href="connectr.bat" download="connectr.bat" onclick="downloadConnectr(event)" class="icon-btn primary" title="Baixar connectr.bat (abre o ChestCounter.exe e sincroniza)">
-            BAIXAR CONNECTR
-          </a>
-          <button class="icon-btn" onclick="copyShareLink(this)" title="Copiar link" aria-label="Copiar link">Link</button>
-          <button class="icon-btn" onclick="toggleRadioModal()" title="Rádio (YouTube Music)" aria-label="Abrir rádio">Rádio</button>
-          <button class="icon-btn" onclick="toggleThemeModal()" title="Personalizar cores" aria-label="Personalizar cores">Tema</button>
-          <button class="icon-btn" onclick="toggleObsModal()" title="Links para OBS Studio" aria-label="Links para OBS Studio">OBS</button>
+        <div id="rankingContainer" class="list">
+          <div class="empty">Sincronizando dados...</div>
         </div>
-      </div>
 
-      <div id="rankingContainer" class="list">
-        <div class="empty">Sincronizando dados...</div>
-      </div>
+        <div class="footer-bar hide-obs">
+          <span id="statusFooter" onclick="triggerManualRefresh()" style="cursor:pointer;" title="Recarregar agora">Carregando...</span>
+        </div>
+      </section>
 
-      <div class="footer-bar hide-obs">
-        <span id="statusFooter" onclick="triggerManualRefresh()" style="cursor:pointer;" title="Recarregar agora">Carregando...</span>
-      </div>
+      <section class="panel widget-wrap checklist-panel" id="widgetChecklist">
+        <div class="w-header">
+          <h2 class="w-title">Metas de tesouros</h2>
+          <button id="thBtn" class="th-toggle" onclick="toggleTreasureHour()" title="Última Hora do Tesouro: sábado das 13h20 às 15h20 (Automático / Ligado / Desligado)">
+            Hora do Tesouro: <span id="thStatusTxt">AUTO</span>
+          </button>
+        </div>
+
+        <div class="pirate-goal-card">
+          <div class="pg-top">
+            <span class="pg-label">Chances para Loja Pirata</span>
+          </div>
+          <div class="pg-metrics">
+            <div class="pg-m highlight">
+              <span class="val" id="psNextChestPct">0,000727%</span>
+              <span class="lbl" id="psNextChestLbl">Próximo baú</span>
+            </div>
+            <div class="pg-m">
+              <span class="val" id="psCumulPct">0,0000%</span>
+              <span class="lbl">Acumulada (<span id="psChestsUsed">0</span> baús)</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head" style="margin-bottom:8px;">
+            <span class="section-title">Prêmios da temporada</span>
+          </div>
+          <div id="checklistContainer" class="checklist"></div>
+        </div>
+
+        <div>
+          <div class="section-head" style="margin-bottom:8px;">
+            <span class="section-title">Skins douradas</span>
+            <span id="goldSkinsSummary" class="section-summary">0 / 5 obtidas, faltam 5</span>
+          </div>
+          <div id="goldSkinsContainer" class="checklist"></div>
+        </div>
+
+        <div class="footer-bar">
+          <span>Prêmios únicos não repetem</span>
+        </div>
+      </section>
     </div>
+  </main>
 
-    <!-- WIDGET 2: CHECKLIST DE PRÊMIOS & CHANCE LOJA PIRATA -->
-    <div class="widget-wrap" id="widgetChecklist">
-      <div class="w-header">
-        <div class="w-title">
-          <span>METAS DE TESOUROS</span>
-        </div>
-        <button id="thBtn" class="th-toggle" onclick="toggleTreasureHour()" title="Última Hora do Tesouro: sábado das 13h20 às 15h20 (Automático / Ligado / Desligado)">
-          HORA DO TESOURO: <span id="thStatusTxt">AUTO</span>
-        </button>
-      </div>
-
-      <!-- Destaque Objetivo Principal: Loja Pirata -->
-      <div class="pirate-goal-card">
-        <div class="pg-top">
-          <div class="pg-label">
-            <span>LOJA PIRATA</span>
-          </div>
-          <span id="psOddsBadge" style="font-size:15px; font-weight:600; color:var(--text)">1 / 137.500</span>
-        </div>
-
-        <div class="pg-metrics">
-          <div class="pg-m highlight">
-            <span class="val" id="psNextChestPct">0,000727%</span>
-            <span class="lbl" id="psNextChestLbl">CHANCE NO PRÓXIMO BAÚ</span>
-          </div>
-          <div class="pg-m">
-            <span class="val" id="psCumulPct">0,0000%</span>
-            <span class="lbl">CHANCE ACUMULADA (<span id="psChestsUsed">0</span> BAÚS)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Checklist dos 7 Prêmios em Português -->
-      <div id="checklistContainer" class="checklist"></div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-bottom:8px; border-bottom:1px solid var(--hud-border);">
-        <span style="font-size:14px; font-weight:600; color:var(--text); text-transform:uppercase;">Skins douradas</span>
-        <span id="goldSkinsSummary" style="font-size:12px; font-weight:600; color:var(--hud-highlight);">0 / 5 obtidas, faltam 5</span>
-      </div>
-      <div id="goldSkinsContainer" class="checklist"></div>
-
-      <div class="footer-bar">
-        <span>Prêmios únicos não repetem</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- BOTOES FLUTUANTES NO CANTO DA TELA -->
-  <div class="obs-floating hide-obs">
-    <button class="obs-fab-btn secondary" onclick="toggleRadioModal()" title="Rádio (YouTube Music)">
-      RÁDIO
-    </button>
-    <button class="obs-fab-btn secondary" onclick="toggleThemeModal()" title="Personalizar cores">
-      TEMA
-    </button>
-    <button class="obs-fab-btn" onclick="toggleObsModal()" title="Links para OBS Studio (Browser Source)">
-      LINKS DO OBS
-    </button>
-  </div>
-
-  <!-- MODAL COM OS LINKS DOS WIDGETS -->
+  <!-- Modal OBS -->
   <div id="obsModal" class="obs-modal-backdrop hide-obs" onclick="if(event.target===this) toggleObsModal()">
     <div class="obs-modal-card">
       <div class="obs-modal-head">
-        <span>LINKS PARA OBS (BROWSER SOURCE)</span>
-        <button class="icon-btn" onclick="toggleObsModal()" aria-label="Fechar">✕</button>
+        <span>Links para OBS</span>
+        <button class="icon-btn" onclick="toggleObsModal()" aria-label="Fechar" style="padding:4px 8px;">✕</button>
       </div>
       <p class="obs-modal-sub">Adicione como Browser Source no OBS com fundo transparente.</p>
-      
+
       <div class="obs-link-row">
         <div class="ol-info">
           <span class="ol-title">Painel completo</span>
@@ -1071,12 +1015,12 @@
     </div>
   </div>
 
-  <!-- MODAL DE PERSONALIZACAO DE CORES (LOCAL / NAVEGADOR) -->
+  <!-- Modal Tema -->
   <div id="themeModal" class="obs-modal-backdrop hide-obs" onclick="if(event.target===this) toggleThemeModal()">
     <div class="obs-modal-card">
       <div class="obs-modal-head">
-        <span>PERSONALIZAR TEMA</span>
-        <button class="icon-btn" onclick="toggleThemeModal()" aria-label="Fechar">✕</button>
+        <span>Personalizar tema</span>
+        <button class="icon-btn" onclick="toggleThemeModal()" aria-label="Fechar" style="padding:4px 8px;">✕</button>
       </div>
       <p class="obs-modal-sub">Salvo neste navegador.</p>
 
@@ -1111,44 +1055,42 @@
     </div>
   </div>
 
-  <!-- DOCK FLUTUANTE DE ÁUDIO QUANDO A RÁDIO ESTÁ MINIMIZADA -->
+  <!-- Dock Rádio -->
   <div id="radioMiniDock" class="radio-mini-dock hide-obs">
-    <div class="radio-dock-label">
-      <span>Rádio ativa (mutada)</span>
-    </div>
+    <div class="radio-dock-label">Rádio ativa (mutada)</div>
     <button class="radio-dock-btn" onclick="openRadioModal()" title="Abrir player">Abrir</button>
     <button class="radio-dock-btn danger" onclick="stopRadio()" title="Parar rádio">Parar</button>
   </div>
 
-  <!-- MODAL / PAINEL DA RÁDIO YOUTUBE MUSIC -->
+  <!-- Modal Rádio -->
   <div id="radioModal" class="obs-modal-backdrop hide-obs" onclick="if(event.target===this) minimizeRadioModal()">
-    <div class="obs-modal-card" style="max-width: 500px;">
+    <div class="obs-modal-card">
       <div class="obs-modal-head">
-        <span>RÁDIO YOUTUBE MUSIC</span>
-        <div style="display: flex; gap: 6px;">
-          <button class="icon-btn" onclick="minimizeRadioModal()" title="Minimizar" aria-label="Minimizar">_</button>
-          <button class="icon-btn" onclick="stopRadio()" title="Fechar e parar" aria-label="Fechar">✕</button>
+        <span>Rádio YouTube Music</span>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" onclick="minimizeRadioModal()" title="Minimizar" aria-label="Minimizar" style="padding:4px 8px;">_</button>
+          <button class="icon-btn" onclick="stopRadio()" title="Fechar e parar" aria-label="Fechar" style="padding:4px 8px;">✕</button>
         </div>
       </div>
       <p class="obs-modal-sub">O link sincroniza entre as instâncias abertas e inicia mutado por padrão.</p>
 
       <div class="radio-player-box">
-        <div id="radioPlaceholder" style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--muted); text-align:center; padding:12px;">
-          <span style="font-size:14px; font-weight:600;">Nenhuma playlist carregada.</span>
+        <div id="radioPlaceholder" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:var(--muted); text-align:center; padding:12px;">
+          <span style="font-size:13px; font-weight:500;">Nenhuma playlist carregada.</span>
         </div>
         <iframe id="radioIframe" style="display:none;" allow="autoplay; encrypted-media"></iframe>
       </div>
 
       <div class="theme-group">
         <label for="radioUrlInput" class="theme-label">Playlist do YouTube Music</label>
-        <div style="display:flex; gap:6px;">
-          <input type="text" id="radioUrlInput" placeholder="https://music.youtube.com/playlist?list=..." style="flex:1; background:var(--hud-row); border:1px solid var(--hud-border); color:var(--text); padding:8px 10px; font-family:inherit; font-size:13px; border-radius:3px; outline:none;">
-          <button class="obs-fab-btn" onclick="applyRadioUrlFromInput()" style="padding:6px 14px; font-size:13px;">CARREGAR</button>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="radioUrlInput" placeholder="https://music.youtube.com/playlist?list=..." style="flex:1; background:var(--hud-row); border:1px solid var(--hud-border); color:var(--text); padding:8px 10px; font-family:inherit; font-size:13px; border-radius:4px; outline:none;">
+          <button class="icon-btn primary" onclick="applyRadioUrlFromInput()">Carregar</button>
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-        <button class="theme-reset-btn" style="margin-top:0;" onclick="loadDefaultRadio()">Usar rádio padrão</button>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="theme-reset-btn" onclick="loadDefaultRadio()">Usar rádio padrão</button>
         <button class="radio-dock-btn" onclick="minimizeRadioModal()">Minimizar</button>
       </div>
     </div>
@@ -1266,6 +1208,7 @@
       document.body.classList.add('obs-mode');
     }
     if (params.get('widget') === 'radio') {
+      document.body.classList.add('single-widget');
       document.addEventListener('DOMContentLoaded', () => {
         const wRnk = document.getElementById('widgetRanking');
         const wChk = document.getElementById('widgetChecklist');
@@ -1281,11 +1224,14 @@
         loadAndPlayRadio(saved);
       });
     } else if (params.get('widget') === 'ranking') {
+      document.body.classList.add('single-widget');
       document.getElementById('widgetChecklist').style.display = 'none';
     } else if (params.get('widget') === 'compact') {
+      document.body.classList.add('single-widget');
       document.getElementById('widgetChecklist').style.display = 'none';
       document.body.classList.add('compact-mode');
     } else if (params.get('widget') === 'checklist') {
+      document.body.classList.add('single-widget');
       document.getElementById('widgetRanking').style.display = 'none';
     }
 
